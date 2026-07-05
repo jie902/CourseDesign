@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${category.id == null ? '添加分类' : '编辑分类'}">分类表单</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="frame-page">
+<div class="page-head">
+    <div>
+        <h1 th:text="${category.id == null ? '添加分类' : '编辑分类'}"></h1>
+        <p>分类名称不能为空</p>
+    </div>
+    <a class="btn muted" th:href="@{/category/list}">返回列表</a>
+</div>
+<div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+<form class="form-panel narrow"
+      th:action="${category.id == null} ? @{/category/add} : @{/category/edit}"
+      th:object="${category}"
+      method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>
+        分类名称
+        <input type="text" th:field="*{name}" required maxlength="50">
+    </label>
+    <label class="full">
+        分类描述
+        <textarea th:field="*{descp}" rows="4"></textarea>
+    </label>
+    <div class="form-actions">
+        <button type="submit">保存</button>
+        <a class="btn muted" th:href="@{/category/list}">取消</a>
+    </div>
+</form>
+</body>
+</html>

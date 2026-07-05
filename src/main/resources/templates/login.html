@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 智慧商品信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+<main class="login-card">
+    <h1>智慧商品信息管理系统</h1>
+    <p class="login-subtitle">课程设计后台登录</p>
+    <div class="alert error" th:if="${param.error}">用户名或密码错误，或账号已禁用</div>
+    <div class="alert success" th:if="${param.logout}">已安全退出系统</div>
+    <form th:action="@{/login}" method="post" class="login-form">
+        <label>
+            用户名
+            <input type="text" name="username" required autofocus placeholder="请输入用户名">
+        </label>
+        <label>
+            密码
+            <input type="password" name="password" required placeholder="请输入密码">
+        </label>
+        <button type="submit">登录系统</button>
+    </form>
+    <div class="account-tips">
+        <span>admin / 123456</span>
+        <span>bob / 123456</span>
+    </div>
+</main>
+</body>
+</html>

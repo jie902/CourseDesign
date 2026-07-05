@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: SmarShop
+  profiles:
+    active: dev
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
+logging:
+  level:
+    guat.lxy.smarshop.mapper: debug
+    guat.lxy.smarshop.service: info

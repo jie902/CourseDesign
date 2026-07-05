@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="商品默认图片">
+  <rect width="320" height="220" rx="14" fill="#eef4f7"/>
+  <rect x="42" y="48" width="236" height="124" rx="10" fill="#ffffff" stroke="#b6c7d2" stroke-width="4"/>
+  <circle cx="102" cy="92" r="22" fill="#f2b84b"/>
+  <path d="M68 154l58-48 41 34 32-26 55 40H68z" fill="#176b87"/>
+  <path d="M68 154h184" stroke="#0f4c5c" stroke-width="5" stroke-linecap="round"/>
+  <text x="160" y="199" text-anchor="middle" font-size="22" font-family="Arial, sans-serif" fill="#52616b">SmarShop</text>
+</svg>

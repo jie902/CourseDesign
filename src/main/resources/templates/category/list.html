@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>分类管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="frame-page">
+<div class="page-head">
+    <div>
+        <h1>分类管理</h1>
+        <p>维护商品分类基础数据</p>
+    </div>
+    <a class="btn primary" th:href="@{/category/add}">添加分类</a>
+</div>
+
+<div class="alert success" th:if="${message}" th:text="${message}"></div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>编号</th>
+            <th>分类名称</th>
+            <th>分类描述</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+            <td th:text="${category.id}"></td>
+            <td th:text="${category.name}"></td>
+            <td th:text="${category.descp}"></td>
+            <td>
+                <div class="actions">
+                    <a th:href="@{/category/edit/{id}(id=${category.id})}">编辑</a>
+                    <a class="danger" th:href="@{/category/delete/{id}(id=${category.id})}"
+                       onclick="return confirm('确定删除该分类吗？')">删除</a>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(categories)}">
+            <td colspan="4" class="empty-row">暂无分类数据</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

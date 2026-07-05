@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧商品信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="shell">
+<header class="topbar">
+    <div class="brand">智慧商品信息管理系统</div>
+    <div class="userbar">
+        <span sec:authentication="name">用户</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">退出</button>
+        </form>
+    </div>
+</header>
+<div class="layout">
+    <aside class="sidebar">
+        <a th:href="@{/welcome}" target="contentFrame">系统首页</a>
+        <a th:href="@{/product/list}" target="contentFrame">商品列表</a>
+        <a sec:authorize="hasAuthority('ROLE_admin')" th:href="@{/product/add}" target="contentFrame">添加商品</a>
+        <a sec:authorize="hasAuthority('ROLE_admin')" th:href="@{/category/list}" target="contentFrame">分类管理</a>
+    </aside>
+    <section class="content-shell">
+        <iframe name="contentFrame" th:src="@{/welcome}" title="内容区域"></iframe>
+    </section>
+</div>
+</body>
+</html>

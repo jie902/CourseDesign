@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>无权限访问</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="frame-page">
+<section class="empty-state">
+    <h1>403</h1>
+    <p>当前账号没有访问该功能的权限。</p>
+    <a class="btn" th:href="@{/welcome}">返回欢迎页</a>
+</section>
+</body>
+</html>

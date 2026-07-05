@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎页</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="frame-page">
+<section class="welcome-panel">
+    <h1>欢迎使用智慧商品信息管理系统</h1>
+    <p>当前登录用户：<strong sec:authentication="name">user</strong></p>
+    <div class="stat-grid">
+        <div>
+            <span>商品展示</span>
+            <strong>列表、筛选、分页</strong>
+        </div>
+        <div>
+            <span>权限控制</span>
+            <strong>管理员 / 普通用户</strong>
+        </div>
+        <div>
+            <span>缓存优化</span>
+            <strong>Redis + Spring Cache</strong>
+        </div>
+    </div>
+</section>
+</body>
+</html>
